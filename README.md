@@ -58,9 +58,16 @@ Then reload Codex or use the Codex++ reload control.
 From this repository:
 
 ```sh
-node --check index.js
+npm install
+npm run check
+npm test
+npm run coverage
 codexplusplus validate-tweak .
 ```
+
+`npm run coverage` gates `index.js` at 100% line coverage. The same test suite
+also covers the CDP audit CLI behavior, including target ambiguity, timeout, and
+metadata-redaction paths.
 
 If you are validating from a Codex++ source checkout, this equivalent command is
 also useful:
@@ -68,6 +75,31 @@ also useful:
 ```sh
 node /Users/amrmohamad/Developer/codex-plusplus/bin/codexplusplus.js validate-tweak .
 ```
+
+## CDP Audit
+
+For before/after rendering evidence, launch Codex with remote debugging:
+
+```sh
+CODEXPP_REMOTE_DEBUG=1 open -a Codex
+```
+
+Then run:
+
+```sh
+node scripts/low-gpu-cdp-audit.mjs \
+  --port 9222 \
+  --target app://-/index.html \
+  --label custom \
+  --duration-ms 30000 \
+  --connect-timeout-ms 5000 \
+  --command-timeout-ms 5000 \
+  --out /tmp/codex-low-gpu-audit.json
+```
+
+By default, the audit redacts page URL, document title, and full user agent.
+Pass `--include-page-metadata` only for local debugging where that metadata is
+acceptable.
 
 ## Tweak Store Submission
 

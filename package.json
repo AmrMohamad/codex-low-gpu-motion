@@ -1,0 +1,29 @@
+{
+  "name": "codex-low-gpu-motion",
+  "version": "1.0.0",
+  "private": false,
+  "type": "module",
+  "description": "Codex++ renderer tweak for reducing Codex Desktop animation and compositor work.",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/AmrMohamad/codex-low-gpu-motion.git"
+  },
+  "homepage": "https://github.com/AmrMohamad/codex-low-gpu-motion#readme",
+  "bugs": {
+    "url": "https://github.com/AmrMohamad/codex-low-gpu-motion/issues"
+  },
+  "license": "MIT",
+  "scripts": {
+    "check": "node --check index.js && node --check scripts/low-gpu-cdp-audit.mjs",
+    "test": "node --import tsx --test test/low-gpu-motion-tweak.test.ts",
+    "coverage": "node --experimental-test-coverage --test-coverage-include=index.js --test-coverage-lines=100 --import tsx --test test/low-gpu-motion-tweak.test.ts",
+    "validate:tweak": "codexplusplus validate-tweak .",
+    "audit": "node scripts/low-gpu-cdp-audit.mjs --port 9222 --target app://-/index.html --label custom --duration-ms 30000 --out /tmp/codex-low-gpu-audit.json"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.0"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
