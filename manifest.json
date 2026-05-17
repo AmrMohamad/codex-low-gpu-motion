@@ -1,0 +1,21 @@
+{
+  "id": "com.amrmohamad.codex-low-gpu-motion",
+  "name": "Codex Low GPU Motion",
+  "version": "1.0.0",
+  "githubRepo": "AmrMohamad/codex-low-gpu-motion",
+  "description": "Reduce Codex Desktop animation and compositor work with renderer-only motion controls.",
+  "author": {
+    "name": "AmrMohamad",
+    "url": "https://github.com/AmrMohamad"
+  },
+  "homepage": "https://github.com/AmrMohamad/codex-low-gpu-motion",
+  "iconUrl": "./icon.png",
+  "tags": [
+    "performance",
+    "ui",
+    "animation",
+    "gpu"
+  ],
+  "scope": "renderer",
+  "main": "index.js"
+}
